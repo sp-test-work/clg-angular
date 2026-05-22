@@ -1,0 +1,694 @@
+================================================================================
+                    HOTEL BOOKING SYSTEM - PRESENTATION
+================================================================================
+
+================================================================================
+                              TABLE OF CONTENTS
+================================================================================
+
+1. PROJECT OVERVIEW
+2. TECHNOLOGY STACK
+3. PROJECT FEATURES
+4. USER ROLES & PERMISSIONS
+5. APPLICATION PAGES & COMPONENTS
+6. DATABASE MODELS
+7. API ENDPOINTS
+8. ROOM TYPES & PRICING
+9. KEY FUNCTIONALITIES
+10. SYSTEM ARCHITECTURE
+11. SECURITY FEATURES
+12. FUTURE ENHANCEMENTS
+
+================================================================================
+                              1. PROJECT OVERVIEW
+================================================================================
+
+Project Name: Hotel Booking System
+Project Type: Full-Stack Web Application (Angular + Node.js)
+Core Functionality: A comprehensive hotel booking platform that allows guests 
+                    to browse rooms, make bookings, and allows administrators 
+                    to manage rooms, bookings, and users.
+                    
+Target Users:
+- Hotel Guests: Browse and book rooms
+- Hotel Administrators: Manage bookings, rooms, and users
+- General Public: View hotel information
+
+Project Highlights:
+- Modern Single Page Application (SPA)
+- Responsive Design
+- Real-time Booking Management
+- Secure Authentication System
+- Comprehensive Admin Dashboard
+- MongoDB Database with Express.js Backend
+
+================================================================================
+                              2. TECHNOLOGY STACK
+================================================================================
+
+FRONTEND:
+---------
+- Framework: Angular 17.3.0
+- Language: TypeScript 5.4.2
+- HTTP Client: Angular HttpClient
+- Routing: Angular Router
+- Animations: Angular Animations
+- Styling: SCSS (Sass)
+- RxJS: 7.8.0 (Reactive Programming)
+
+BACKEND:
+--------
+- Runtime: Node.js
+- Framework: Express.js
+- Database: MongoDB
+- Authentication: JWT (JSON Web Tokens)
+- Password Hashing: bcryptjs
+
+DEPENDENCIES (Frontend):
+-----------------------
+- @angular/core: ^17.3.0
+- @angular/common: ^17.3.0
+- @angular/forms: ^17.3.0
+- @angular/router: ^17.3.0
+- @angular/animations: ^17.3.0
+- @angular/platform-browser: ^17.3.0
+- rxjs: ~7.8.0
+- tslib: ^2.3.0
+- zone.js: ~0.14.3
+
+DEPENDENCIES (Backend):
+-----------------------
+- express: Server framework
+- mongoose: MongoDB ODM
+- cors: Cross-Origin Resource Sharing
+- jsonwebtoken: JWT authentication
+- bcryptjs: Password hashing
+- dotenv: Environment variables
+
+================================================================================
+                              3. PROJECT FEATURES
+================================================================================
+
+GUEST FEATURES:
+---------------
+1. Home Page
+   - Hero section with hotel introduction
+   - Featured rooms showcase
+   - Amenities overview
+   - Guest testimonials
+   - Call-to-action for booking
+
+2. Room Browsing
+   - View all available rooms
+   - Filter by room type
+   - View room details (size, capacity, amenities)
+   - View room images
+   - See ratings and reviews
+
+3. Room Details
+   - Full room description
+   - Image gallery
+   - Amenities list
+   - Price per night
+   - Capacity information
+   - Book now functionality
+
+4. User Authentication
+   - User registration
+   - User login
+   - JWT token-based authentication
+   - Session management
+
+5. Booking System
+   - Select check-in and check-out dates
+   - Specify number of guests
+   - Add special requests
+   - View booking status
+   - Booking confirmation
+
+6. Contact Page
+   - Hotel contact information
+   - Message submission form
+
+7. About Page
+   - Hotel history and background
+   - Mission and vision
+   - Team information
+
+ADMIN FEATURES:
+---------------
+1. Admin Dashboard
+   - Overview statistics
+   - Total bookings count
+   - Total revenue tracking
+   - Active bookings monitoring
+   - Pending bookings alerts
+
+2. Room Management
+   - Add new rooms
+   - Edit existing rooms
+   - Delete rooms
+   - Update room availability
+   - Manage room pricing
+   - Set room amenities
+
+3. Booking Management
+   - View all bookings
+   - Update booking status
+   - Change payment status
+   - Cancel bookings
+   - View booking details
+
+4. User Management
+   - View all registered users
+   - Activate/deactivate user accounts
+   - View user booking history
+
+5. Admin Authentication
+   - Secure admin login
+   - JWT token authentication
+   - Protected admin routes
+   - Role-based access control
+
+================================================================================
+                              4. USER ROLES & PERMISSIONS
+================================================================================
+
+ROLE: GUEST (USER)
+------------------
+- Can browse rooms
+- Can register and login
+- Can make bookings
+- Can view own booking status
+- Cannot access admin panel
+
+ROLE: ADMIN
+-----------
+- Full access to admin dashboard
+- Can manage all rooms (CRUD)
+- Can manage all bookings
+- Can manage user accounts
+- Cannot make personal bookings through system
+
+PERMISSION LEVELS:
+------------------
+- Public: Home, Rooms, Room Details, About, Contact
+- User: Above + Login, Signup, Booking, My Bookings
+- Admin: Full access to all features including admin panel
+
+================================================================================
+                    5. APPLICATION PAGES & COMPONENTS
+================================================================================
+
+PUBLIC PAGES:
+------------
+
+1. Home Page (/)
+   - Hero section with hotel branding
+   - About preview section
+   - Featured rooms display
+   - Amenities showcase
+   - Testimonials carousel
+   - Call-to-action section
+
+2. Rooms Page (/rooms)
+   - Grid display of all rooms
+   - Room type filtering
+   - Price display
+   - Quick book buttons
+
+3. Room Detail Page (/room/:id)
+   - Full room information
+   - Image gallery
+   - Amenities list
+   - Booking form
+   - Price calculation
+
+4. About Page (/about)
+   - Hotel history
+   - Hotel description
+   - Brand information
+
+5. Contact Page (/contact)
+   - Contact form
+   - Hotel address
+   - Phone and email
+
+6. Login Page (/login)
+   - Email/password form
+   - Registration link
+
+7. Signup Page (/signup)
+   - Registration form
+   - Name, email, password fields
+
+8. Booking Status Page (/booking-status)
+   - View user bookings
+   - Booking status tracking
+
+ADMIN PAGES:
+------------
+
+1. Admin Login Page (/admin/login)
+   - Admin authentication
+   - Secure credential entry
+
+2. Admin Dashboard (/admin/dashboard)
+   - Statistics overview
+   - Revenue tracking
+   - Booking statistics
+
+3. Admin Rooms (/admin/rooms)
+   - Room listing
+   - Add/Edit/Delete rooms
+
+4. Admin Bookings (/admin/bookings)
+   - All bookings list
+   - Status management
+
+5. Admin Users (/admin/users)
+   - User listing
+   - Account management
+
+COMPONENTS STRUCTURE:
+---------------------
+- app.component (Root component)
+- navbar (Navigation bar)
+- footer (Footer section)
+- home (Home page)
+- rooms (Room listing)
+- room-detail (Room details)
+- about (About page)
+- contact (Contact page)
+- login (User login)
+- signup (User registration)
+- booking-status (Booking tracking)
+- admin-layout (Admin layout wrapper)
+- admin-dashboard (Admin dashboard)
+- admin-rooms (Room management)
+- admin-bookings (Booking management)
+- admin-users (User management)
+- admin-login (Admin authentication)
+
+================================================================================
+                              6. DATABASE MODELS
+================================================================================
+
+ROOM MODEL:
+-----------
+{
+  _id: ObjectId,
+  id: Number,
+  name: String,
+  type: String (enum: 'Standard' | 'Deluxe' | 'Suite' | 'Presidential'),
+  price: Number,
+  capacity: Number,
+  size: Number (in sq meters),
+  image: String (URL),
+  images: String[] (array of URLs),
+  description: String,
+  amenities: String[],
+  rating: Number,
+  isAvailable: Boolean,
+  createdAt: Date,
+  updatedAt: Date
+}
+
+BOOKING MODEL:
+--------------
+{
+  _id: ObjectId,
+  roomId: Number,
+  roomName: String,
+  guestName: String,
+  guestEmail: String,
+  guestPhone: String,
+  checkIn: Date,
+  checkOut: Date,
+  guests: Number,
+  totalPrice: Number,
+  status: String (enum: 'pending' | 'confirmed' | 'cancelled' | 'completed'),
+  paymentStatus: String (enum: 'pending' | 'paid' | 'refunded'),
+  specialRequests: String,
+  createdAt: Date,
+  updatedAt: Date
+}
+
+USER MODEL:
+-----------
+{
+  _id: ObjectId,
+  name: String,
+  email: String (unique),
+  password: String (hashed),
+  phone: String,
+  role: String (enum: 'user' | 'admin'),
+  isActive: Boolean,
+  createdAt: Date,
+  updatedAt: Date
+}
+
+STATS MODEL:
+------------
+{
+  _id: ObjectId,
+  totalBookings: Number,
+  totalRevenue: Number,
+  totalRooms: Number,
+  occupiedRooms: Number,
+  createdAt: Date,
+  updatedAt: Date
+}
+
+================================================================================
+                              7. API ENDPOINTS
+================================================================================
+
+PUBLIC ROUTES:
+--------------
+GET    /api/health                  - Health check
+GET    /api/rooms                   - Get all rooms
+GET    /api/rooms/:id               - Get single room
+POST   /api/bookings                - Create new booking
+GET    /api/bookings/:id            - Get booking details
+GET    /api/bookings/user/:email    - Get user bookings
+
+AUTH ROUTES:
+------------
+POST   /api/auth/register          - User registration
+POST   /api/auth/login              - User login
+
+ADMIN ROUTES:
+-------------
+POST   /api/admin/login             - Admin login
+GET    /api/admin/stats              - Get dashboard statistics
+
+ROOM MANAGEMENT (Admin):
+-------------------------
+POST   /api/rooms                   - Create room
+PUT    /api/rooms/:id               - Update room
+DELETE /api/rooms/:id               - Delete room
+
+BOOKING MANAGEMENT (Admin):
+---------------------------
+GET    /api/bookings                - Get all bookings
+PATCH  /api/bookings/:id/status     - Update booking status
+PATCH  /api/bookings/:id/payment    - Update payment status
+DELETE /api/bookings/:id            - Delete booking
+
+USER MANAGEMENT (Admin):
+------------------------
+GET    /api/users                   - Get all users
+PATCH  /api/users/:id/status        - Update user status
+
+SEED ROUTES:
+------------
+POST   /api/seed                    - Seed database with initial data
+
+================================================================================
+                          8. ROOM TYPES & PRICING
+================================================================================
+
+ROOM TYPES:
+-----------
+
+1. STANDARD ROOM
+   - Price: $99/night
+   - Capacity: 2 guests
+   - Size: 25 sq meters
+   - Amenities: WiFi, Air Conditioning, TV, Mini Bar
+   - Rating: 4.2/5
+
+2. DELUXE ROOM
+   - Price: $149/night
+   - Capacity: 2 guests
+   - Size: 35 sq meters
+   - Amenities: WiFi, Air Conditioning, TV, Mini Bar, Ocean View, Room Service
+   - Rating: 4.5/5
+
+3. FAMILY SUITE (Suite Type)
+   - Price: $199/night
+   - Capacity: 4 guests
+   - Size: 55 sq meters
+   - Amenities: WiFi, Air Conditioning, TV, Mini Bar, Ocean View, Balcony, Spa Access
+   - Rating: 4.7/5
+
+4. EXECUTIVE SUITE (Suite Type)
+   - Price: $299/night
+   - Capacity: 2 guests
+   - Size: 65 sq meters
+   - Amenities: WiFi, Air Conditioning, TV, Mini Bar, Ocean View, Balcony, 
+                Spa Access, Private Pool, King Bed
+   - Rating: 4.9/5
+
+5. PRESIDENTIAL SUITE
+   - Price: $499/night
+   - Capacity: 6 guests
+   - Size: 120 sq meters
+   - Amenities: WiFi, Air Conditioning, TV, Mini Bar, Ocean View, Balcony, 
+                Spa Access, Private Pool, King Bed, Room Service
+   - Rating: 5.0/5
+
+ROOM AMENITIES INCLUDE:
+-----------------------
+- WiFi
+- Air Conditioning
+- Television
+- Mini Bar
+- Ocean View
+- Balcony
+- Spa Access
+- Private Pool
+- Room Service
+- King Bed
+
+================================================================================
+                          9. KEY FUNCTIONALITIES
+================================================================================
+
+1. USER AUTHENTICATION
+   - Secure registration with email/password
+   - Login with JWT token generation
+   - Token stored in localStorage
+   - Auto-logout on token expiration
+   - Password hashing with bcrypt (10 salt rounds)
+
+2. ROOM BOOKING
+   - Date selection (check-in/check-out)
+   - Guest count validation against room capacity
+   - Automatic price calculation
+   - Booking confirmation email (stored in database)
+   - Special requests field
+
+3. BOOKING STATUS TRACKING
+   - Pending: Initial booking created
+   - Confirmed: Approved by admin
+   - Completed: Guest has checked out
+   - Cancelled: Cancelled by admin or user
+
+4. PAYMENT STATUS
+   - Pending: Awaiting payment
+   - Paid: Payment confirmed
+   - Refunded: Payment returned
+
+5. ADMIN DASHBOARD STATISTICS
+   - Total Rooms count
+   - Total Bookings count
+   - Total Revenue amount
+   - Active Bookings count
+   - Pending Bookings count
+   - Completed Bookings count
+   - Cancelled Bookings count
+   - Monthly Revenue calculation
+
+6. ROOM MANAGEMENT
+   - Create new rooms with all details
+   - Update room information
+   - Delete rooms from system
+   - Toggle room availability
+
+7. DATABASE SEEDING
+   - Automatic seeding on first run
+   - 5 pre-configured room types
+   - Default admin account creation
+   - Stats initialization
+
+================================================================================
+                          10. SYSTEM ARCHITECTURE
+================================================================================
+
+ARCHITECTURE DIAGRAM:
+---------------------
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           CLIENT (Angular 17)                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐              │
+│  │  Home    │  │  Rooms   │  │  Login   │  │  Admin   │              │
+│  │Component │  │Component │  │Component │  │Dashboard │              │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘              │
+│       │             │             │             │                     │
+│  ┌────┴─────────────┴─────────────┴─────────────┴─────┐              │
+│  │                    Services Layer                   │              │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │              │
+│  │  │ AuthService │  │ RoomService │  │ ApiService  │ │              │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘ │              │
+│  └────────────────────────┬──────────────────────────┘              │
+│                           │ HttpClient                                │
+└───────────────────────────┼───────────────────────────────────────────┘
+                            │
+                    HTTP/REST API
+                            │
+┌───────────────────────────┼───────────────────────────────────────────┐
+│                    SERVER (Node.js + Express)                        │
+├───────────────────────────┼───────────────────────────────────────────┤
+│                           │                                            │
+│  ┌────────────────────────┴──────────────────────────┐              │
+│  │                 Routes & Controllers                 │              │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐           │              │
+│  │  │  Auth    │  │  Rooms   │  │ Bookings │           │              │
+│  │  │  Routes  │  │  Routes  │  │  Routes  │           │              │
+│  │  └──────────┘  └──────────┘  └──────────┘           │              │
+│  └────────────────────────┬───────────────────────────┘              │
+│                           │                                            │
+│  ┌────────────────────────┴───────────────────────────┐              │
+│  │                  Middleware Layer                    │              │
+│  │  ┌─────────────────┐  ┌─────────────────┐          │              │
+│  │  │   CORS Middle   │  │  AdminAuth Mid  │          │              │
+│  │  └─────────────────┘  └─────────────────┘          │              │
+│  └────────────────────────┬───────────────────────────┘              │
+│                           │                                            │
+│  ┌────────────────────────┴───────────────────────────┐              │
+│  │                    Mongoose ODM                     │              │
+│  │  ┌────────┐  ┌────────┐  ┌────────┐  ┌────────┐    │              │
+│  │  │  Room  │  │ Booking│  │  User  │  │ Stats  │    │              │
+│  │  │ Schema │  │ Schema │  │ Schema │  │ Schema │    │              │
+│  │  └────────┘  └────────┘  └────────┘  └────────┘    │              │
+│  └────────────────────────┬───────────────────────────┘              │
+└───────────────────────────┼───────────────────────────────────────────┘
+                            │
+┌───────────────────────────┼───────────────────────────────────────────┐
+│                     DATABASE (MongoDB)                               │
+├───────────────────────────┼───────────────────────────────────────────┤
+│                           │                                            │
+│  ┌────────────────────────┴──────────────────────────┐              │
+│  │                   Collections                       │              │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐          │              │
+│  │  │  rooms   │  │ bookings │  │  users   │          │              │
+│  │  └──────────┘  └──────────┘  └──────────┘          │              │
+│  └─────────────────────────────────────────────────────┘              │
+└─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                          11. SECURITY FEATURES
+================================================================================
+
+1. PASSWORD SECURITY
+   - Passwords hashed using bcryptjs
+   - 10 salt rounds for secure hashing
+   - No plaintext password storage
+
+2. AUTHENTICATION
+   - JWT (JSON Web Token) based authentication
+   - Token expiration: 7 days for users, 24 hours for admin
+   - Token stored in Authorization header
+
+3. AUTHORIZATION
+   - Role-based access control (RBAC)
+   - AdminGuard for protected routes
+   - Token verification on protected endpoints
+
+4. API SECURITY
+   - CORS configuration for allowed origins
+   - JWT token validation middleware
+   - Admin-only routes protected
+
+5. INPUT VALIDATION
+   - Server-side validation
+   - MongoDB schema validation
+   - Error handling with proper messages
+
+================================================================================
+                          12. FUTURE ENHANCEMENTS
+================================================================================
+
+1. PAYMENT GATEWAY INTEGRATION
+   - Stripe/PayPal integration
+   - Secure payment processing
+   - Online payment confirmation
+
+2. EMAIL NOTIFICATIONS
+   - Booking confirmation emails
+   - Payment confirmation
+   - Check-in reminders
+
+3. ROOM AVAILABILITY CALENDAR
+   - Visual calendar for room availability
+   - Date range selection
+   - Real-time availability updates
+
+4. HOTEL SERVICES
+   - Restaurant reservations
+   - Spa bookings
+   - Room service ordering
+
+5. REVIEW AND RATING SYSTEM
+   - Guest reviews after checkout
+   - Rating system
+   - Review moderation
+
+6. MULTI-LANGUAGE SUPPORT
+   - i18n implementation
+   - Multiple language options
+
+7. ADVANCED SEARCH & FILTERS
+   - Price range filters
+   - Amenity filters
+   - Date availability search
+
+8. MOBILE APPLICATION
+   - React Native or Flutter app
+   - Push notifications
+
+9. ANALYTICS DASHBOARD
+   - Booking trends
+   - Revenue analytics
+   - Customer behavior
+
+10. CHATBOT SUPPORT
+    - AI-powered customer support
+    - Instant query resolution
+
+================================================================================
+                          PRESENTATION SUMMARY
+================================================================================
+
+This Hotel Booking System is a comprehensive full-stack application built with
+modern web technologies. It provides a complete solution for hotel room
+management and booking operations.
+
+KEY TAKEAWAYS:
+--------------
+✓ Angular 17 for modern, responsive frontend
+✓ Node.js + Express for robust backend API
+✓ MongoDB for flexible data storage
+✓ JWT authentication for secure access
+✓ Role-based authorization (User/Admin)
+✓ Complete CRUD operations for rooms and bookings
+✓ Comprehensive admin dashboard
+✓ Modern UI with SCSS styling
+✓ Responsive design for all devices
+
+DEFAULT CREDENTIALS:
+--------------------
+Admin Login:
+- Email: admin@hotel.com
+- Password: admin123
+
+Server: http://localhost:3000
+Frontend: http://localhost:4200
+
+================================================================================
+                              END OF PRESENTATION
+================================================================================
+

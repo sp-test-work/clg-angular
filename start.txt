@@ -1,0 +1,167 @@
+================================================================================
+                    HOTEL BOOKING APPLICATION - START GUIDE
+================================================================================
+
+PREREQUISITES:
+--------------
+1. Node.js (v14 or higher) - https://nodejs.org/
+2. MongoDB (v4.4 or higher) - https://www.mongodb.com/try/download/community
+   - Install MongoDB Community Server
+   - Make sure MongoDB runs on default port 27017
+
+================================================================================
+                              START STEPS
+================================================================================
+
+STEP 1: START MONGODB
+---------------------
+- Open a terminal/command prompt
+- Run MongoDB service:
+  
+  Windows:
+  > net start MongoDB
+  
+  Or if MongoDB is installed as a Windows Service:
+  > "C:\Program Files\MongoDB\Server\6.0\bin\mongod.exe"
+
+STEP 2: START BACKEND SERVER
+-----------------------------
+- Open a new terminal
+- Navigate to the server directory:
+  
+  > cd hotel-booking/server
+
+- Install dependencies (first time only):
+  > npm install
+
+- Start the server:
+  > node server.js
+
+  You should see:
+  ✓ MongoDB Connected
+  ✓ Server running on port 3000
+    API: http://localhost:3000/api
+
+STEP 3: START FRONTEND
+----------------------
+- Open a new terminal
+- Navigate to the project directory:
+  
+  > cd hotel-booking
+
+- Install dependencies (first time only):
+  > npm install
+
+- Start the Angular development server:
+  > ng serve
+
+  Wait for compilation to complete (may take 1-2 minutes)
+  You should see:
+  Application bundle generation complete.
+
+STEP 4: ACCESS THE APPLICATION
+-------------------------------
+- Open your web browser
+- Go to: http://localhost:4200
+
+================================================================================
+                              USAGE
+================================================================================
+
+CUSTOMER WEBSITE:
+-----------------
+- Home Page: http://localhost:4200/
+- Rooms: http://localhost:4200/rooms
+- Room Detail: http://localhost:4200/room/[id]
+- Book a room by filling the form with contact details
+
+ADMIN PANEL:
+------------
+- URL: http://localhost:4200/admin/login
+- Default Login Credentials:
+  * Email: admin@hotel.com
+  * Password: admin123
+
+Admin Panel Features:
+- Dashboard: View statistics and overview
+- Rooms: Manage hotel rooms (add, edit, delete)
+- Bookings: View and manage customer bookings
+- Users: Manage user accounts
+
+================================================================================
+                           PROJECT STRUCTURE
+================================================================================
+
+hotel-booking/
+├── server/                 # Node.js/Express Backend
+│   ├── server.js          # Main server file
+│   └── package.json       # Server dependencies
+│
+├── src/                    # Angular Frontend
+│   ├── app/
+│   │   ├── components/   # UI Components
+│   │   │   ├── home/
+│   │   │   ├── rooms/
+│   │   │   ├── room-detail/
+│   │   │   ├── admin-login/
+│   │   │   ├── admin-dashboard/
+│   │   │   ├── admin-rooms/
+│   │   │   ├── admin-bookings/
+│   │   │   └── admin-users/
+│   │   │
+│   │   ├── services/      # API Services
+│   │   │   ├── api.service.ts
+│   │   │   ├── room.service.ts
+│   │   │   └── admin.service.ts
+│   │   │
+│   │   ├── models/        # Data Models
+│   │   │   ├── room.model.ts
+│   │   │   ├── booking.model.ts
+│   │   │   └── user.model.ts
+│   │   │
+│   │   └── guards/        # Route Guards
+│   │       └── admin.guard.ts
+│   │
+│   └── styles.scss        # Global Styles
+│
+└── package.json           # Angular dependencies
+
+================================================================================
+                           DATABASE SEEDING
+================================================================================
+
+The database will automatically seed with sample rooms on the first API call.
+Sample rooms include:
+- Standard Room ($99/night)
+- Deluxe Room ($149/night)
+- Family Suite ($199/night)
+- Executive Suite ($299/night)
+- Presidential Suite ($499/night)
+
+================================================================================
+                           TROUBLESHOOTING
+================================================================================
+
+Issue: MongoDB connection error
+Solution: Make sure MongoDB is running on port 27017
+
+Issue: Backend port already in use
+Solution: Change port in server/server.js or kill the process using port 3000
+
+Issue: Frontend won't start
+Solution: Run "npm install" in hotel-booking directory
+
+Issue: Cannot login to admin
+Solution: The first login attempt will create the admin user automatically
+          Use: admin@hotel.com / admin123
+
+================================================================================
+
+
+
+-----------------------------------------
+my 
+
+cd server && npm start
+
+cd hotel-booking && npm start

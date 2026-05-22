@@ -1,0 +1,110 @@
+<!-- Page Header -->
+<section class="page-header">
+  <div class="header-overlay"></div>
+  <div class="container">
+    <h1 class="animate-fade-in-up">Sign Up</h1>
+    <p class="animate-fade-in-up" style="animation-delay: 0.2s">Create your account to book rooms and more</p>
+  </div>
+</section>
+
+<!-- Signup Section -->
+<section class="section signup-section">
+  <div class="container">
+    <div class="signup-card">
+      <div class="signup-header">
+        <h2>Create Account</h2>
+        <p>Join us for exclusive benefits and bookings</p>
+      </div>
+
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        <i class="fas fa-check-circle"></i>
+        Account created successfully! Redirecting to home...
+      </div>
+
+      <form (ngSubmit)="onSubmit()" *ngIf="!successMessage">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="formData.firstName" 
+              name="firstName"
+              placeholder="John"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="formData.lastName" 
+              name="lastName"
+              placeholder="Doe"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input 
+            type="email" 
+            [(ngModel)]="formData.email" 
+            name="email"
+            placeholder="john@example.com"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input 
+            type="tel" 
+            [(ngModel)]="formData.phone" 
+            name="phone"
+            placeholder="+91 00000-00000">
+        </div>
+
+        <div class="form-group">
+          <label>Password * (min 6 characters)</label>
+          <input 
+            type="password" 
+            [(ngModel)]="formData.password" 
+            name="password"
+            placeholder="Create a password"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input 
+            type="password" 
+            [(ngModel)]="formData.confirmPassword" 
+            name="confirmPassword"
+            placeholder="Confirm your password"
+            required>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="agreeTerms" name="agreeTerms">
+            <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading"><i class="fas fa-spinner fa-spin"></i> Creating account...</span>
+        </button>
+      </form>
+
+      <div class="signup-footer">
+        <p>Already have an account? <a routerLink="/login">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+

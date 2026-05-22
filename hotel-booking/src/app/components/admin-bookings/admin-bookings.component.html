@@ -1,0 +1,193 @@
+<div class="bookings-container">
+  <div class="page-header">
+    <div class="header-left">
+      <h2>Booking Management</h2>
+      <p>Manage all hotel bookings and reservations</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search by guest name, email or room..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterBookings()"
+      >
+    </div>
+    <div class="status-filter">
+      <select [(ngModel)]="statusFilter" (change)="filterBookings()">
+        <option value="all">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Loading bookings...</p>
+  </div>
+
+  <!-- Bookings Table -->
+  <div *ngIf="!isLoading" class="table-container">
+    <table class="bookings-table">
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of filteredBookings">
+          <td>
+            <div class="guest-info">
+              <h4>{{ booking.guestName }}</h4>
+              <p>{{ booking.guestEmail }}</p>
+            </div>
+          </td>
+          <td>{{ booking.roomName }}</td>
+          <td>{{ formatDate(booking.checkIn) }}</td>
+          <td>{{ formatDate(booking.checkOut) }}</td>
+          <td class="price">${{ booking.totalPrice }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(booking.status)">
+              {{ booking.status }}
+            </span>
+          </td>
+          <td>
+            <span class="payment-badge" [ngClass]="getPaymentClass(booking.paymentStatus)">
+              {{ booking.paymentStatus }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-view" (click)="viewBooking(booking)">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-delete" (click)="deleteBooking(booking)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredBookings.length === 0" class="empty-state">
+      <i class="fas fa-calendar-xmark"></i>
+      <h3>No Bookings Found</h3>
+      <p>There are no bookings matching your criteria</p>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div *ngIf="showDetailModal && selectedBooking" class="modal-overlay" (click)="closeDetailModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Booking Details</h3>
+      <button class="close-btn" (click)="closeDetailModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-section">
+        <h4>Guest Information</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Name</label>
+            <p>{{ selectedBooking.guestName }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Email</label>
+            <p>{{ selectedBooking.guestEmail }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Phone</label>
+            <p>{{ selectedBooking.guestPhone }}</p>
+          </div>
+          <!-- <div class="detail-item">
+            <label>Guests</label>
+            <p>{{ selectedBooking.guests }}</p>
+          </div> -->
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Booking Information</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Room</label>
+            <p>{{ selectedBooking.roomName }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Check In</label>
+            <p>{{ formatDate(selectedBooking.checkIn) }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Check Out</label>
+            <p>{{ formatDate(selectedBooking.checkOut) }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Total Price</label>
+            <p class="price">${{ selectedBooking.totalPrice }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Status Management</h4>
+        <div class="status-actions">
+          <div class="status-group">
+            <label>Booking Status</label>
+            <div class="status-buttons">
+              <button 
+                *ngFor="let status of ['pending', 'confirmed', 'completed', 'cancelled']"
+                [class.active]="selectedBooking.status === status"
+                (click)="updateStatus(selectedBooking, status)"
+              >
+                {{ status }}
+              </button>
+            </div>
+          </div>
+          <div class="status-group">
+            <label>Payment Status</label>
+            <div class="status-buttons">
+              <button 
+                *ngFor="let status of ['pending', 'completed', 'refunded']"
+                [class.active]="selectedBooking.paymentStatus === status"
+                (click)="updatePaymentStatus(selectedBooking, status)"
+              >
+                {{ status }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedBooking.specialRequests" class="detail-section">
+        <h4>Special Requests</h4>
+        <p>{{ selectedBooking.specialRequests }}</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-delete" (click)="deleteBooking(selectedBooking)">
+        <i class="fas fa-trash"></i> Delete Booking
+      </button>
+      <button class="btn-secondary" (click)="closeDetailModal()">Close</button>
+    </div>
+  </div>
+</div>

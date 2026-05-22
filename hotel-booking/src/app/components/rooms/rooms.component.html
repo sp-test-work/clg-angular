@@ -1,0 +1,82 @@
+<!-- Page Header -->
+<section class="page-header">
+  <div class="header-overlay"></div>
+  <div class="container">
+    <h1 class="animate-fade-in-up">Our Rooms</h1>
+    <p class="animate-fade-in-up" style="animation-delay: 0.2s">Discover your perfect accommodation</p>
+  </div>
+</section>
+
+<!-- Rooms Section -->
+<section class="section rooms-section">
+  <div class="container">
+    <div class="rooms-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filter-card">
+          <h3>Filter Rooms</h3>
+
+          <div class="filter-group">
+            <label>Room Type</label>
+            <div class="filter-buttons">
+              <button *ngFor="let type of roomTypes" class="filter-btn" [class.active]="selectedType === type"
+                (click)="onTypeChange(type)">
+                {{ type === 'all' ? 'All Types' : type }}
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Max Price: ${{ priceRange }}/night</label>
+            <input type="range" min="0" max="600" [(ngModel)]="priceRange" (ngModelChange)="onPriceChange()"
+              class="price-slider">
+            <div class="price-labels">
+              <span>$0</span>
+              <span>$600</span>
+            </div>
+          </div>
+
+          <div class="filter-results">
+            <p>{{ filteredRooms.length }} rooms available</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Rooms Grid -->
+      <div class="rooms-grid">
+        <div class="room-card card" *ngFor="let room of filteredRooms; let i = index"
+          [style.animation-delay]="i * 0.1 + 's'">
+<div class="room-image">
+              <img [src]="getImageUrl(room.image)" [alt]="room.name" (error)="onImageError($event, room)">
+            <div class="room-badge">{{ room.type }}</div>
+          </div>
+          <div class="room-content">
+            <h3>{{ room.name }}</h3>
+            <p class="room-description">{{ room.description }}</p>
+            <div class="room-meta">
+            </div>
+            <div class="room-amenities">
+              <span class="amenity-tag" *ngFor="let amenity of room.amenities.slice(0, 4)">{{ amenity }}</span>
+              <span class="amenity-more" *ngIf="room.amenities.length > 4">+{{ room.amenities.length - 4 }}</span>
+            </div>
+            <div class="room-rating">
+              <span class="stars">★ ★ ★ ★ ★</span>
+              <span class="rating">{{ room.rating }}/5</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="price">${{ room.price }}</span>
+                <span class="per-night">/night</span>
+              </div>
+              <a [routerLink]="['/room', room._id || room.id]" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-rooms" *ngIf="filteredRooms.length === 0">
+          <p>No rooms match your criteria. Try adjusting the filters.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

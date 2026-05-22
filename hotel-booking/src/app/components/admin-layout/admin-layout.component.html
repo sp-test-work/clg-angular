@@ -1,0 +1,63 @@
+
+<div class="admin-container" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-hotel"></i>
+        <span class="logo-text" *ngIf="!isSidebarCollapsed">Luxury Hotel</span>
+      </div>
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        <i class="fas" [class.fa-bars]="isSidebarCollapsed" [class.fa-times]="!isSidebarCollapsed"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of navItems" 
+         [routerLink]="item.route" 
+         routerLinkActive="active"
+         class="nav-item">
+        <i class="fas {{item.icon}}"></i>
+        <span class="nav-label" *ngIf="!isSidebarCollapsed">{{item.label}}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/" class="nav-item">
+        <i class="fas fa-globe"></i>
+        <span class="nav-label" *ngIf="!isSidebarCollapsed">View Website</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1 class="page-title">Admin Panel</h1>
+      </div>
+      <div class="header-right">
+        <div class="user-menu" (click)="toggleUserMenu()">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <span class="user-name">Admin</span>
+          <i class="fas fa-chevron-down"></i>
+          
+          <div class="dropdown-menu" *ngIf="isUserMenuOpen">
+            <a (click)="logout()" class="dropdown-item">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+

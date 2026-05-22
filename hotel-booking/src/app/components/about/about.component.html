@@ -1,0 +1,135 @@
+<!-- Page Header -->
+<section class="page-header">
+  <div class="header-overlay"></div>
+  <div class="container">
+    <h1 class="animate-fade-in-up">About Us</h1>
+    <p class="animate-fade-in-up" style="animation-delay: 0.2s">Discover our story and commitment to excellence</p>
+  </div>
+</section>
+
+<!-- About Intro Section -->
+<section class="section about-intro">
+  <div class="container">
+    <div class="about-intro-grid">
+      <div class="about-intro-content">
+        <span class="section-subtitle">Our Story</span>
+        <h2>A Legacy of Luxury Since 1989</h2>
+        <p>
+          Founded over three decades ago, Luxury Hotel has been at the forefront of hospitality, 
+          consistently setting new standards for excellence in the industry. Our journey began with 
+          a simple vision: to create a sanctuary where every guest feels like royalty.
+        </p>
+        <p>
+          Today, we continue to uphold this tradition, blending timeless elegance with modern 
+          sophistication. Our dedicated team of professionals works tirelessly to ensure that 
+          every moment of your stay exceeds expectations.
+        </p>
+        <div class="about-features">
+          <div class="feature">
+            <span class="feature-icon">🏆</span>
+            <div>
+              <h4>Award Winning</h4>
+              <p>Recognized globally for excellence</p>
+            </div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">💎</span>
+            <div>
+              <h4>Premium Service</h4>
+              <p>Personalized attention to detail</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-intro-images">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Hotel Exterior" class="img-large">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600" alt="Hotel Lobby" class="img-small">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" *ngFor="let stat of stats; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+        <span class="stat-number">{{ stat.number }}</span>
+        <span class="stat-label">{{ stat.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section section-light values-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Values</h2>
+      <p>The principles that guide everything we do</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <h3>Excellence</h3>
+        <p>We strive for perfection in every detail, ensuring that each guest experience is nothing short of exceptional.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h3>Hospitality</h3>
+        <p>Warm, genuine care is at the heart of our service. We treat every guest like family.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <h3>Sustainability</h3>
+        <p>We are committed to responsible practices that protect our environment for future generations.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔄</div>
+        <h3>Innovation</h3>
+        <p>Continuously evolving to embrace new technologies and trends that enhance the guest experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="section team-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Meet Our Team</h2>
+      <p>The dedicated people behind your perfect stay</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let member of team; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+        <div class="team-image">
+          <img [src]="member.image" [alt]="member.name">
+          <div class="team-social">
+            <a href="#">fb</a>
+            <a href="#">tw</a>
+            <a href="#">in</a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h4>{{ member.name }}</h4>
+          <span>{{ member.role }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Experience Luxury Yourself</h2>
+      <p>Book your stay with us and discover what sets us apart</p>
+      <div class="cta-buttons">
+        <a routerLink="/rooms" class="btn btn-primary">Book Now</a>
+        <a routerLink="/contact" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+

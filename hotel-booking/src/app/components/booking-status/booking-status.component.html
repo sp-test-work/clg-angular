@@ -1,0 +1,259 @@
+<!-- Page Header -->
+<section class="page-header">
+  <div class="header-overlay"></div>
+  <div class="container">
+    <h1 class="animate-fade-in-up">My Bookings</h1>
+    <p class="animate-fade-in-up" style="animation-delay: 0.2s">View and manage your reservations</p>
+  </div>
+</section>
+
+<!-- Booking Status Section -->
+<section class="section booking-status-section">
+  <div class="container">
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading your bookings...</p>
+    </div>
+
+    <!-- No Booking State -->
+    <div class="no-booking" *ngIf="!isLoading && !hasBookings">
+      <div class="no-booking-icon">📋</div>
+      <h2>No Bookings Found</h2>
+      <p>You don't have any bookings at the moment.</p>
+      <p>Browse our rooms and make your first reservation!</p>
+      <a routerLink="/rooms" class="btn btn-primary">Browse Rooms</a>
+    </div>
+
+    <!-- Bookings List -->
+    <div class="bookings-list" *ngIf="!isLoading && hasBookings">
+      <div class="bookings-header">
+        <h2>Your Reservations</h2>
+        <p class="booking-count">{{ bookings.length }} {{ bookings.length === 1 ? 'booking' : 'bookings' }}</p>
+      </div>
+
+      <!-- Booking Card -->
+      <div class="booking-card" *ngFor="let booking of bookings">
+        <div class="booking-status-header">
+          <div class="booking-id">
+            <span class="label">Booking Ref:</span>
+            <span class="value">LUX{{ booking._id?.slice(-8) | uppercase }}</span>
+          </div>
+          <div class="status-badges">
+            <h4>Booking Status :</h4>
+            <span class="status-badge" [ngClass]="getStatusClass(booking.status)">
+              {{ booking.status | titlecase }}
+            </span>
+            <h4> &nbsp;&nbsp; Payment :</h4>
+            <span class="payment-badge" [ngClass]="getPaymentClass(booking.paymentStatus)">
+              {{ booking.paymentStatus | titlecase }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Guest Information -->
+        <div class="guest-info">
+          <div class="guest-item">
+            <span class="guest-label">Guest Name:</span>
+            <span class="guest-value">{{ booking.guestName || 'N/A' }}</span>
+          </div>
+          <div class="guest-item">
+            <span class="guest-label">Email:</span>
+            <span class="guest-value">{{ booking.guestEmail || 'N/A' }}</span>
+          </div>
+          <div class="guest-item">
+            <span class="guest-label">Phone:</span>
+            <span class="guest-value">{{ booking.guestPhone || 'N/A' }}</span>
+          </div>
+        </div>
+
+        <div class="booking-content">
+          <div class="room-info">
+            <div class="room-image">
+              <img [src]="getRoom(booking)?.image" [alt]="booking.roomName">
+            </div>
+            <div class="room-details">
+              <h3>{{ booking.roomName }}</h3>
+              <div class="room-meta">
+                <!-- <span><i>👥</i> {{ getRoom(booking)?.capacity }} Guests</span>
+                <span><i>📏</i> {{ getRoom(booking)?.size }}m²</span> -->
+                <span><i>⭐</i> {{ getRoom(booking)?.rating }}/5</span>
+              </div>
+              <a [routerLink]="['/room', booking.roomId]" class="btn-link">View Room →</a>
+            </div>
+          </div>
+
+          <div class="booking-details-grid">
+            <div class="detail-item">
+              <div class="detail-icon">📅</div>
+              <div class="detail-content">
+                <span class="detail-label">Check-In</span>
+                <span class="detail-value">{{ formatDate(booking.checkIn) }}</span>
+                <span class="detail-sub">From 3:00 PM</span>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">📅</div>
+              <div class="detail-content">
+                <span class="detail-label">Check-Out</span>
+                <span class="detail-value">{{ formatDate(booking.checkOut) }}</span>
+                <span class="detail-sub">Until 11:00 AM</span>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">👤</div>
+              <div class="detail-content">
+                <span class="detail-label">Guests</span>
+                <span class="detail-value">{{ booking.guests }} {{ booking.guests === 1 ? 'Guest' : 'Guests' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">🌙</div>
+              <div class="detail-content">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">{{ getNights(booking.checkIn, booking.checkOut) }} {{
+                  getNights(booking.checkIn, booking.checkOut) === 1 ? 'Night' : 'Nights' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-price">
+            <div class="price-breakdown">
+              <span class="price-label">
+                {{ getRoom(booking)?.name }} × {{ getNights(booking.checkIn, booking.checkOut) }} nights
+              </span>
+              <span class="price-value">${{ booking.totalPrice }}</span>
+            </div>
+            <div class="total-price">
+              <span class="total-label">Total Paid</span>
+              <span class="total-value">${{ booking.totalPrice }}</span>
+            </div>
+          </div>
+
+            <div class="booking-actions">
+              <button class="btn btn-outline" *ngIf="booking.status !== 'cancelled' && booking.status !== 'completed'"
+                (click)="cancelBooking(booking._id || '')">
+                Cancel Booking
+              </button>
+              <button class="btn btn-primary" *ngIf="booking.paymentStatus === 'pending'" (click)="openPaymentDialog(booking)">
+                Pay Now
+              </button>
+            </div>
+        </div>
+
+        <!-- Booking Date -->
+        <div class="booking-footer">
+          <span class="booking-date">Booked on: {{ formatDate(booking.createdAt) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Dialog -->
+    <div class="payment-overlay" *ngIf="showPaymentDialog">
+      <div class="payment-dialog">
+        <div class="dialog-header">
+          <h3>Complete Your Payment</h3>
+          <button class="close-btn" (click)="closePaymentDialog()">&times;</button>
+        </div>
+        <div class="dialog-body">
+          <div class="payment-methods">
+            <div class="method-tabs">
+              <button class="method-tab" [class.active]="selectedMethod === 'card'" (click)="selectPaymentMethod('card')">
+                <i>💳</i> Credit Card
+              </button>
+              <button class="method-tab" [class.active]="selectedMethod === 'paypal'" (click)="selectPaymentMethod('paypal')">
+                <i>💳</i> PayPal
+              </button>
+              <button class="method-tab" [class.active]="selectedMethod === 'stripe'" (click)="selectPaymentMethod('stripe')">
+                <i>💳</i> Stripe
+              </button>
+            </div>
+
+            <!-- Credit Card Form -->
+            <div class="payment-content" *ngIf="selectedMethod === 'card'">
+              <form class="card-form">
+                <div class="form-group">
+                  <label>Card Number</label>
+                  <input 
+                    type="text" 
+                    placeholder="1234 5678 9012 3456"
+                    [(ngModel)]="cardNumber"
+                    name="cardNumber"
+                    (input)="formatCardNumber($event)"
+                    maxlength="19">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Expiry</label>
+                    <input 
+                      type="text" 
+                      placeholder="MM/YY"
+                      [(ngModel)]="expiryDate"
+                      name="expiryDate"
+                      (input)="formatExpiryDate($event)"
+                      maxlength="5">
+                  </div>
+                  <div class="form-group">
+                    <label>CVV</label>
+                    <input 
+                      type="text" 
+                      placeholder="123"
+                      [(ngModel)]="cvv"
+                      name="cvv"
+                      (input)="formatCVV($event)"
+                      maxlength="4">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Name on Card</label>
+                  <input 
+                    type="text" 
+                    placeholder="John Doe"
+                    [(ngModel)]="cardName"
+                    name="cardName"
+                    (input)="onCardFormChange()">
+                </div>
+              </form>
+            </div>
+
+            <!-- PayPal -->
+            <div class="payment-content" *ngIf="selectedMethod === 'paypal'">
+              <div class="paypal-section">
+                <p>Pay securely with PayPal</p>
+                <button class="paypal-btn" type="button">
+                  <i>🏦</i> Pay with PayPal
+                </button>
+              </div>
+            </div>
+
+            <!-- Stripe -->
+            <div class="payment-content" *ngIf="selectedMethod === 'stripe'">
+              <div class="stripe-section">
+                <p>Pay with Stripe (Demo)</p>
+                <div class="stripe-placeholder">
+                  Stripe Elements would load here
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <span>Total: ${{ selectedBooking?.totalPrice || 0 }}</span>
+          <div class="payment-status-message" *ngIf="paymentMessage" [class.success]="paymentMessage.includes('successful')">
+            {{ paymentMessage }}
+          </div>
+          <div class="dialog-buttons">
+            <button class="btn btn-outline" (click)="closePaymentDialog()" [disabled]="isProcessingPayment">Cancel</button>
+            <button class="btn btn-primary" (click)="confirmPayment()" [disabled]="isProcessingPayment || (selectedMethod === 'card' && !cardFormValid)">
+              <span *ngIf="!isProcessingPayment">Confirm Payment</span>
+              <span *ngIf="isProcessingPayment">Processing...</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

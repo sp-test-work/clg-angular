@@ -1,0 +1,195 @@
+<!-- Page Header -->
+<section class="page-header">
+  <div class="header-overlay"></div>
+  <div class="container">
+    <a routerLink="/rooms" class="back-link">← Back to Rooms</a>
+    <h1 class="animate-fade-in-up" *ngIf="room">{{ room.name }}</h1>
+  </div>
+</section>
+
+<!-- Room Detail Section -->
+<section class="section room-detail" *ngIf="room">
+  <div class="container">
+    <div class="room-detail-grid">
+      <!-- Image Gallery -->
+      <div class="room-gallery">
+        <div class="main-image">
+          <img [src]="getImageUrl(room.images[selectedImageIndex])" [alt]="room.name" (error)="onImageError($event)">
+          <div class="room-badge">{{ room.type }}</div>
+        </div>
+        <!-- <div class="thumbnail-grid">
+          <div class="thumbnail" *ngFor="let img of room.images; let i = index"
+            [class.active]="selectedImageIndex === i" (click)="selectImage(i)">
+            <img [src]="getImageUrl(img)" [alt]="room.name" (error)="onImageError($event)">
+          </div>
+        </div> -->
+      </div>
+
+      <!-- Room Info & Booking -->
+      <div class="room-info">
+        <div class="room-header">
+          <div>
+            <h2>{{ room.name }}</h2>
+            <div class="room-rating">
+              <span class="stars">★ ★ ★ ★ ★</span>
+              <span class="rating">{{ room.rating }}/5</span>
+            </div>
+          </div>
+          <div class="room-price">
+            <span class="price">${{ room.price }}</span>
+            <span class="per-night">/night</span>
+          </div>
+        </div>
+
+        <p class="room-description">{{ room.description }}</p>
+
+        <div class="amenities-section">
+          <h3>Amenities</h3>
+          <div class="amenities-grid">
+            <div class="amenity-item" *ngFor="let amenity of room.amenities">
+              <span class="amenity-icon">✓</span>
+              <span>{{ amenity }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unavailable Room Message -->
+        <div class="booking-unavailable" *ngIf="room && !room.isAvailable">
+          <div class="unavailable-icon">✕</div>
+          <h4>Room Not Available</h4>
+          <p>This room is currently not available for booking. Please check back later or contact the hotel for more
+            information.</p>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-card" *ngIf="room && room.isAvailable">
+          <h3>Book This Room</h3>
+          <form (ngSubmit)="submitBooking()">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Check-in Date</label>
+                <input type="date" [(ngModel)]="checkInDate" name="checkIn" [min]="getMinDate()"
+                  (ngModelChange)="onDateChange()" required>
+              </div>
+              <div class="form-group">
+                <label>Check-out Date</label>
+                <input type="date" [(ngModel)]="checkOutDate" name="checkOut" [min]="checkInDate || getMinDate()"
+                  (ngModelChange)="onDateChange()" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" [(ngModel)]="guestPhone" name="phone" placeholder="Enter your phone number" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" [(ngModel)]="guestName" name="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" [(ngModel)]="guestEmail" name="email" placeholder="Enter your email" required>
+              </div>
+            </div>
+
+            <div class="price-summary" *ngIf="totalPrice > 0">
+              <div class="summary-row">
+                <span>${{ room.price }} × {{ getNights() }} nights</span>
+                <span>${{ totalPrice }}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span>${{ totalPrice }}</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block"
+              [disabled]="!checkInDate || !checkOutDate || !guestPhone || !guestName || !guestEmail || totalPrice === 0">
+              Book Now
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Message -->
+        <div class="booking-success" *ngIf="showBookingSuccess">
+          <div class="success-icon">✓</div>
+          <h4>Booking Request Submitted!</h4>
+          <p>Thank you for your booking request. We will confirm your reservation shortly.</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="booking-error" *ngIf="bookingError">
+          <div class="error-icon">✗</div>
+          <h4>Booking Failed</h4>
+          <p>{{ bookingErrorMessage || 'There was an error processing your booking. Please try again.' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Similar Rooms Section -->
+<section class="section section-light similar-rooms" *ngIf="room">
+  <div class="container">
+    <div class="section-title">
+      <h2>Similar Rooms</h2>
+      <p>You might also like these rooms</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" alt="Standard Room">
+          <div class="room-badge">Standard</div>
+        </div>
+        <div class="room-content">
+          <h3>Standard Room</h3>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="price">$99</span>
+              <span class="per-night">/night</span>
+            </div>
+            <a routerLink="/room/1" class="btn btn-primary">View</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800" alt="Deluxe Room">
+          <div class="room-badge">Deluxe</div>
+        </div>
+        <div class="room-content">
+          <h3>Deluxe Room</h3>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="price">$149</span>
+              <span class="per-night">/night</span>
+            </div>
+            <a routerLink="/room/2" class="btn btn-primary">View</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card card">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Executive Suite">
+          <div class="room-badge">Suite</div>
+        </div>
+        <div class="room-content">
+          <h3>Executive Suite</h3>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="price">$299</span>
+              <span class="per-night">/night</span>
+            </div>
+            <a routerLink="/room/4" class="btn btn-primary">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

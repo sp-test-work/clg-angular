@@ -1,0 +1,45 @@
+
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="container">
+    <a routerLink="/" class="logo" (click)="closeMobileMenu()">
+      <!-- <span class="logo-icon">✦</span> -->
+      <span class="logo-text">Luxury Hotel</span>
+    </a>
+
+    <div class="menu-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-links" [class.active]="isMobileMenuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+          (click)="closeMobileMenu()">Home</a></li>
+      <li><a routerLink="/rooms" routerLinkActive="active" (click)="closeMobileMenu()">Rooms</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Contact</a></li>
+
+      <!-- Guest: Show Login/Register buttons -->
+      <ng-container *ngIf="!isLoggedIn">
+        <li class="btn btn-primary">
+          <a routerLink="/login" (click)="closeMobileMenu()">Login</a> &nbsp; / &nbsp;
+          <a routerLink="/signup" (click)="closeMobileMenu()">Register</a>
+        </li>
+      </ng-container>
+
+      <!-- Logged in: Show User Profile with dropdown -->
+      <li *ngIf="isLoggedIn" class="user-menu-container">
+        <a (click)="toggleUserMenu()" class="user-profile-btn">
+          <span class="user-avatar">👤</span>
+          <span class="user-name">{{ userName }}</span>
+          <span class="dropdown-arrow">▼</span>
+        </a>
+        <ul class="user-dropdown" [class.show]="showUserMenu">
+          <li><a routerLink="/booking-status" (click)="closeMobileMenu(); showUserMenu = false">My Booking</a></li>
+          <li><a (click)="logout(); closeMobileMenu()">Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
